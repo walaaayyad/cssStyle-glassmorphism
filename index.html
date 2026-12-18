@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Maison Sweet - Artisan Bakery</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* =========================
+               1. Global Styles
+            ========================= */
+
+      :root {
+        --background: #f5f5f5;
+        --primary: #c98f91;
+        --primary-dark: #a96f73;
+        --heading: #493b32;
+        --text: #82776e;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--background);
+        color: var(--heading);
+        overflow-x: hidden;
+      }
+      main {
+        max-width: 1400px;
+        margin: auto;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+      }
+
+      .container {
+        /* width: min(90%, 1400px); */
+        max-width: 1400px;
+        margin: auto;
+      }
+
+      /* =========================
+               2. Navigation
+            ========================= */
+
+      .navbar {
+        min-height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        background-color: var(--white);
+        padding: 0px 35px;
+      }
+
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .logo span {
+        color: var(--primary);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 38px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--heading);
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary-dark);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .cart-btn {
+        background: transparent;
+        color: var(--heading);
+        font-size: 19px;
+      }
+
+      .nav-cta {
+        padding: 13px 25px;
+        background: var(--heading);
+        color: var(--white);
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .nav-cta:hover {
+        background: var(--primary-dark);
+      }
+
+      /* =========================
+               3. Hero Section
+            ========================= */
+
+      .hero {
+        min-height: 750px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        background-image: url("/largCupcakeImage.jpeg");
+        background-repeat: no-repeat;
+        background-position: center right;
+        background-size: cover;
+      }
+      /* Reflection highlights (two-layer overlay) */
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 17%;
+        left: 35%;
+        width: 400px;
+        height: 400px;
+        pointer-events: none;
+        border-radius: 50%;
+        filter: blur(150px);
+        /* angled edge reflection */
+        background: linear-gradient(to left top, #eb8c8c57 0%, #c98f8eb7 50%);
+        /* z-index: 1; */
+      }
+
+      .hero-content {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 50%;
+        min-height: 600px;
+        margin-left: 30px;
+        padding: 20px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .hero-content-img {
+        display: none;
+        position: absolute;
+        bottom: -20px;
+        right: 20%;
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+        filter: drop-shadow(7px 5px 15px rgba(54, 29, 29, 0.5));
+      }
+
+      /* =========================
+               4. Hero Text
+            ========================= */
+
+      .hero-text {
+        position: relative;
+        padding-left: 30px;
+        z-index: 2;
+        padding-block: 50px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--primary-dark);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 35px;
+        height: 1px;
+        background: var(--primary);
+      }
+
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(48px, 5.5vw, 78px);
+        line-height: 1.15;
+        font-weight: 500;
+        letter-spacing: -2px;
+        margin-bottom: 25px;
+      }
+
+      .hero-title span {
+        display: block;
+        color: var(--primary-dark);
+        font-style: italic;
+      }
+
+      .hero-description {
+        max-width: 430px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: var(--text);
+        margin-bottom: 35px;
+      }
+
+      /* =========================
+               5. Buttons
+            ========================= */
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .primary-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 20px;
+        background: var(--heading);
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: 0.3s;
+      }
+
+      .primary-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+      }
+
+      .primary-btn i {
+        font-size: 14px;
+        color: var(--heading);
+        background-color: var(--background);
+        border-radius: 50%;
+        padding: 12px;
+        margin-right: -12px;
+      }
+
+      .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--heading);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .secondary-btn i {
+        color: var(--primary-dark);
+      }
+
+      /* =========================
+               6. Image Placeholder
+            ========================= */
+
+      .hero-visual {
+        min-height: 520px;
+        position: absolute;
+        right: -80px;
+        top: 25%;
+        z-index: 2;
+        filter: drop-shadow(4px 4px 5px rgba(54, 29, 29, 0.5));
+      }
+
+      .hero-label {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        color: var(--white);
+        text-shadow: 1px 1px 2px rgb(66, 24, 9);
+        font-size: 18px;
+        width: 160px;
+        background-color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+        aspect-ratio: 1;
+        --g: /20.56% 20.56% radial-gradient(#000 calc(71% - 1px), #0000 71%)
+          no-repeat;
+        mask:
+          100% 50% var(--g),
+          93.301% 75% var(--g),
+          75% 93.301% var(--g),
+          50% 100% var(--g),
+          25% 93.301% var(--g),
+          6.699% 75% var(--g),
+          0% 50% var(--g),
+          6.699% 25% var(--g),
+          25% 6.699% var(--g),
+          50% 0% var(--g),
+          75% 6.699% var(--g),
+          93.301% 25% var(--g),
+          radial-gradient(100% 100%, #000 38.366%, #0000 calc(38.366% + 1px));
+      }
+      /* =========================
+               7. Decorative Details
+            ========================= */
+
+      .decor-line {
+        content: "";
+        display: block;
+        margin: 0px 100px;
+        width: 1px;
+        height: 50px;
+        background: var(--primary);
+      }
+
+      /* =========================
+               8. Bottom Features
+            ========================= */
+
+      .features {
+        border-top: 1px solid #ded8cd;
+        padding: 25px 0;
+        background-color: var(--white);
+        position: relative;
+        padding-left: 90px;
+      }
+      .features-grid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .feature {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 20px 0px;
+      }
+
+      .feature i {
+        font-size: 21px;
+        color: var(--primary-dark);
+        padding: 15px;
+        border-radius: 40px;
+        background: rgba(69, 10, 10, 0.2);
+        backdrop-filter: blur(18px) saturate(150%);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        border: 1px solid rgba(252, 165, 165, 0.2);
+        box-shadow:
+          0px 5px 10px 0 rgba(0, 0, 0, 0.35),
+          0px 5px 10px 0 rgba(0, 0, 0, 0.08);
+      }
+
+      .feature h3 {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--heading);
+      }
+
+      .feature p {
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      /* =========================
+               9. Responsive Design
+            ========================= */
+
+      @media (max-width: 900px) {
+        .nav-links {
+          gap: 18px;
+        }
+        .hero {
+          background-position: center;
+        }
+        .hero-title {
+          font-size: 55px;
+        }
+
+        .hero-content {
+          width: 95%;
+          margin: 30px auto;
+        }
+        .features {
+          padding-left: 10px;
+        }
+        .decor-line {
+          margin: 0px 20px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .container {
+          flex-direction: column;
+        }
+        .decor-line {
+          display: none;
+        }
+        .navbar {
+          min-height: 80px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .logo {
+          font-size: 23px;
+        }
+
+        .nav-cta {
+          padding: 11px 15px;
+          font-size: 12px;
+        }
+
+        .hero {
+          min-height: auto;
+          background-image: url("/smallCupcakeImage.jpeg");
+          background-position: center;
+          background-size: cover;
+        }
+
+        /* .hero-content {
+          width: 90%;
+          margin: 30px auto;
+        } */
+
+        .hero-text {
+          padding: 55px 0 20px;
+        }
+
+        .hero-visual {
+          display: none;
+        }
+        .eyebrow {
+          justify-content: center;
+        }
+
+        .hero-title {
+          font-size: clamp(43px, 10vw, 60px);
+        }
+
+        .hero-description {
+          margin-inline: auto;
+        }
+
+        .hero-actions {
+          justify-content: center;
+        }
+
+        .hero-visual {
+          min-height: 300px;
+        }
+
+        .hero-label {
+          right: 50%;
+          transform: translateX(50%);
+          bottom: 15px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+
+        .feature {
+          justify-content: flex-start;
+          max-width: 230px;
+          width: 100%;
+          margin-inline: auto;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .hero-content {
+          width: 95%;
+          margin: 30px auto;
+        }
+        .hero-title {
+          font-size: 39px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+
+    <header class="container">
+      <nav class="navbar">
+        <a href="#" class="logo"> Hana <span>Sweet.</span> </a>
+
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">Our Menu</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="cart-btn" aria-label="Shopping Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </button>
+
+          <a href="#" class="nav-cta">ORDER NOW</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+
+    <main>
+      <section class="hero">
+        <div class="container hero-content">
+          <!-- Text Content -->
+
+          <div class="hero-text">
+            <div class="eyebrow">HANDCRAFTED WITH LOVE</div>
+
+            <h1 class="hero-title">
+              A Little
+              <span>Sweetness</span>
+              Goes a Long Way.
+            </h1>
+
+            <p class="hero-description">
+              Discover the art of delightful desserts. Freshly baked,
+              beautifully crafted, and made with the finest ingredients to
+              sweeten your everyday moments.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#" class="primary-btn">
+                Explore Our Menu
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+
+              <a href="#" class="secondary-btn">
+                <i class="fa-solid fa-play"></i>
+                Our Story
+              </a>
+            </div>
+          </div>
+
+          <!-- Image Placeholder -->
+
+          <div class="hero-visual">
+            <span class="hero-label"> Made fresh, just for you. </span>
+          </div>
+
+          <img class="hero-content-img" src="./cupcake.png" alt="" />
+        </div>
+      </section>
+
+      <!-- Features -->
+
+      <section class="features">
+        <div class="container features-grid">
+          <div class="feature">
+            <i class="fa-solid fa-leaf"></i>
+
+            <div>
+              <h3>Fresh Ingredients</h3>
+              <p>Only the finest ingredients</p>
+            </div>
+          </div>
+
+          <div class="decor-line"></div>
+
+          <div class="feature">
+            <i class="fa-solid fa-heart"></i>
+
+            <div>
+              <h3>Made with Love</h3>
+              <p>Crafted with care every day</p>
+            </div>
+          </div>
+
+          <div class="decor-line"></div>
+
+          <div class="feature">
+            <i class="fa-solid fa-cake-candles"></i>
+
+            <div>
+              <h3>Artisan Desserts</h3>
+              <p>Beautifully made, always fresh</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
