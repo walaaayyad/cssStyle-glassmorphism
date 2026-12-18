@@ -155,6 +155,7 @@
       }
       /* Reflection highlights (two-layer overlay) */
       .hero::before {
+        display: block;
         content: "";
         position: absolute;
         top: 17%;
@@ -470,6 +471,9 @@
           background-image: url("./images/smallImageBackground.webp");
           background-position: center;
           background-size: cover;
+        }
+        .hero::before {
+          display: none;
         }
 
         /* .hero-content {
